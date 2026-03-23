@@ -1,45 +1,51 @@
 # NLP Information Extraction System
 
-## 📌 Project Overview
+## 📌 Overview
 
-This project implements an Information Extraction (IE) system using:
+This project implements an end-to-end Information Extraction (IE) system that extracts structured data from unstructured text using:
 
-* Part-of-Speech (POS) tagging with BiLSTM
-* Named Entity Recognition (NER) with DistilBERT
-
-The system extracts structured information from unstructured text.
+* BiLSTM for Part-of-Speech (POS) tagging
+* DistilBERT for Named Entity Recognition (NER)
 
 ---
 
 ## ⚙️ Features
 
-* POS tagging using deep learning (BiLSTM)
-* NER using transformer model (DistilBERT)
-* Rule-based enhancements (date extraction)
+* POS tagging using BiLSTM
+* NER using pretrained DistilBERT model
+* Extraction of:
+
+  * Person
+  * Movie
+  * Location
+  * Date
+* Rule-based improvements (regex for year detection)
+* Interactive input system
+
+---
+
+## 🧠 Methodology
+
+### 1. Text Preprocessing
+
+* Tokenization
+* Dataset parsing (CoNLL-2003)
+
+### 2. POS Tagging
+
+* BiLSTM model
+* Class imbalance handled using weighted loss
+* Achieved ~87% accuracy
+
+### 3. Named Entity Recognition
+
+* Transformer-based model (DistilBERT)
+* Post-processing to fix subword tokens
+
+### 4. Information Extraction
+
+* Combined POS + NER outputs
 * Structured JSON output
-
----
-
-## 🧠 Technologies Used
-
-* Python
-* PyTorch
-* Transformers (Hugging Face)
-* Google Colab
-
----
-
-## 📂 Project Structure
-
-* notebook1_pos_ner.ipynb → Complete implementation
-
----
-
-## ▶️ How to Run
-
-1. Open notebook in Google Colab
-2. Run all cells
-3. Enter custom input
 
 ---
 
@@ -47,34 +53,38 @@ The system extracts structured information from unstructured text.
 
 Christopher Nolan directed Interstellar in 2014
 
----
-
 ## 📌 Sample Output
 
 {
 "Person": ["Christopher Nolan"],
 "Movie": ["Interstellar"],
-"Date": ["2014"],
-"Location": []
+"Location": [],
+"Date": ["2014"]
 }
 
 ---
 
-## 📊 Evaluation
+## 📊 Evaluation & Error Analysis
 
-* POS Accuracy: ~85–90%
-* NER: High accuracy using pretrained model
+* POS struggles with rare/unseen words
+* NER may split words into subwords (fixed using cleaning)
+* Numeric dates handled using regex
 
 ---
 
-## 🚀 Future Improvements
+## 🚀 Deployment
 
-* Improve domain-specific entity detection
-* Add web interface (Gradio)
-* Expand dataset
+* Implemented as an interactive system in Google Colab
+* Accepts real-time user input
+
+---
+
+## 📂 Files
+
+* POS_+_NER.ipynb → Main implementation
 
 ---
 
 ## 👨‍💻 Author
-* Kiran S Menon
 
+Kiran S Menon
