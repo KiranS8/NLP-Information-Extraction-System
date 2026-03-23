@@ -78,5 +78,3 @@ Christopher Nolan directed Interstellar in 2014
 ## 👨‍💻 Author
 * Kiran S Menon
 
-Your Name
-
